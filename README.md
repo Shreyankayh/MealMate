@@ -49,8 +49,7 @@ MealMate is a full-stack food delivery web application built with **Django**. It
    ```
 6. Open your browser and navigate to `http://127.0.0.1:8000/`.
 
-## 📸 Screenshots
-*(You can add screenshots of your project here by uploading them to the `media` folder and linking them)*
+ 
 
 ---
 *Developed as an internship project by Shreyanka Y H.*
