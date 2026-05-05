@@ -1,0 +1,27 @@
+{% extends 'delivery/base.html' %}
+
+{% block title %}Admin Dashboard — MealMate{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <h1>🎉 Welcome, <span class="highlight">Admin</span></h1>
+    <p>Manage your restaurants and menus from here</p>
+</div>
+
+<div class="grid grid-2">
+    <a href="{% url 'restaurant_page' %}" style="text-decoration:none; color:inherit;">
+        <div class="dashboard-card scale-in">
+            <div class="dash-icon">🏪</div>
+            <h3>Add New Restaurant</h3>
+            <p>Register a new restaurant with details, picture, and cuisine type</p>
+        </div>
+    </a>
+    <a href="{% url 'show_restaurant_page' %}" style="text-decoration:none; color:inherit;">
+        <div class="dashboard-card scale-in">
+            <div class="dash-icon">📋</div>
+            <h3>View All Restaurants</h3>
+            <p>Browse, update, or delete existing restaurants and their menus</p>
+        </div>
+    </a>
+</div>
+{% endblock %}

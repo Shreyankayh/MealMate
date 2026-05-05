@@ -1,0 +1,50 @@
+{% extends 'delivery/base.html' %}
+
+{% block title %}{{ restaurant.name }} Menu — MealMate{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="breadcrumb">
+        <a href="/">Home</a> / <span>{{ restaurant.name }}</span>
+    </div>
+    <div class="flex items-center" style="gap:1.5rem; flex-wrap:wrap;">
+        <img src="{{ restaurant.picture }}" alt="{{ restaurant.name }}" style="width:80px; height:80px; border-radius:var(--radius); object-fit:cover;">
+        <div>
+            <h1>{{ restaurant.name }}</h1>
+            <p><span class="cuisine-tag" style="display:inline-block; background:var(--info-bg); color:var(--info); padding:3px 12px; border-radius:20px; font-size:0.85rem; font-weight:500;">{{ restaurant.cuisine }}</span></p>
+        </div>
+    </div>
+</div>
+
+<div class="grid" style="gap:1rem;">
+    {% for item in menu_items %}
+    <div class="menu-item-card scale-in">
+        <img src="{{ item.picture }}" alt="{{ item.name }}" class="item-img">
+        <div class="item-info">
+            <h4>
+                {{ item.name }}
+                {% if item.is_veg %}
+                    <span class="veg-badge veg">●</span>
+                {% else %}
+                    <span class="veg-badge non-veg">●</span>
+                {% endif %}
+            </h4>
+            <p>{{ item.description }}</p>
+            <span class="price">Price: ₹{{ item.price }}</span>
+        </div>
+        <div class="item-actions">
+            <form method="POST" action="{% url 'add_to_cart' item.id username %}" class="inline-form">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <span class="empty-icon">📝</span>
+        <h3>No menu items yet</h3>
+        <p>This restaurant hasn't added any items to their menu</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

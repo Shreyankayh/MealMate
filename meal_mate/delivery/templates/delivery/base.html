@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MealMate{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'delivery/css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <span class="brand-icon">🍔</span>
+            <span>MealMate</span>
+        </a>
+        <div class="navbar-links">
+            {% block nav_links %}
+            {% if request.session.user_role == 'admin' %}
+                <a href="{% url 'admin_dashboard' %}">🏠 Dashboard</a>
+                <a href="{% url 'restaurant_page' %}">➕ Add Restaurant</a>
+                <a href="{% url 'show_restaurant_page' %}">📋 Restaurants</a>
+                <a href="{% url 'logout_view' %}" class="nav-btn-outline">Logout</a>
+            {% elif request.session.user_role == 'customer' %}
+                <a href="{% url 'show_cart_page' request.session.username %}">🛒 My Cart</a>
+                <a href="{% url 'logout_view' %}" class="nav-btn-outline">Logout</a>
+            {% else %}
+                <a href="/signin/" class="nav-btn-outline">Customer Login</a>
+                <a href="/admin-login/" class="nav-btn-outline">Admin Login</a>
+                <a href="/signup/" class="nav-btn">Sign Up</a>
+            {% endif %}
+            {% endblock %}
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="page-container fade-in">
+        {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == 'error' %}
+                    <div class="alert alert-danger">⚠️ {{ message }}</div>
+                {% elif message.tags == 'success' %}
+                    <div class="alert alert-success">✅ {{ message }}</div>
+                {% else %}
+                    <div class="alert alert-info">ℹ️ {{ message }}</div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built with ❤️ using Django — <span class="footer-brand">MealMate</span> © 2026</p>
+    </footer>
+</body>
+</html>

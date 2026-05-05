@@ -1,0 +1,41 @@
+{% extends 'delivery/base.html' %}
+
+{% block title %}All Restaurants — MealMate Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📋 All <span class="highlight">Restaurants</span></h1>
+    <p>Manage your registered restaurants</p>
+</div>
+
+<div class="grid grid-3">
+    {% for restaurant in restaurants %}
+    <div class="restaurant-card scale-in">
+        <div class="card-img-wrapper">
+            <img src="{{ restaurant.picture }}" alt="{{ restaurant.name }}" class="card-img">
+            <div class="rating-badge">⭐ {{ restaurant.rating }}/5</div>
+        </div>
+        <div class="card-body">
+            <h3>{{ restaurant.name }}</h3>
+            <span class="cuisine-tag">{{ restaurant.cuisine }}</span>
+            <p class="text-muted" style="font-size:0.85rem; margin-top:5px;">💰 Price: ₹{{ restaurant.price_for_two }}</p>
+        </div>
+        <div class="card-actions">
+            <a href="{% url 'restaurant_menu' restaurant.id %}" class="btn btn-secondary btn-sm">Menu</a>
+            <a href="{% url 'update_restaurant_page' restaurant.id %}" class="btn btn-outline btn-sm">✏️ Edit</a>
+            <form method="POST" action="{% url 'delete_restaurant' restaurant.id %}" class="inline-form" onsubmit="return confirm('Are you sure you want to delete this restaurant?')">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">🗑️ Delete</button>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state" style="grid-column: 1/-1;">
+        <span class="empty-icon">🏪</span>
+        <h3>No restaurants yet</h3>
+        <p>Get started by adding your first restaurant</p>
+        <a href="{% url 'restaurant_page' %}" class="btn btn-primary">Add Restaurant</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

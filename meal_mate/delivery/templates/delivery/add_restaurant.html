@@ -1,0 +1,38 @@
+{% extends 'delivery/base.html' %}
+
+{% block title %}Add Restaurant — MealMate{% endblock %}
+
+{% block content %}
+<div class="form-container scale-in">
+    <div class="page-header text-center">
+        <h1>🏪 Add <span class="highlight">Restaurant</span></h1>
+        <p>Fill in the details to register a new restaurant</p>
+    </div>
+    <div class="card">
+        <form method="POST" action="{% url 'add_restaurant' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name">Restaurant Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Pizza Palace" required>
+            </div>
+            <div class="form-group">
+                <label for="picture">Picture URL</label>
+                <input type="url" id="picture" name="picture" placeholder="https://example.com/photo.jpg" required>
+            </div>
+            <div class="form-group">
+                <label for="cuisine">Cuisine</label>
+                <input type="text" id="cuisine" name="cuisine" placeholder="e.g. Italian, Chinese, Indian" required>
+            </div>
+            <div class="form-group">
+                <label for="rating">Rating (0 – 5)</label>
+                <input type="number" id="rating" name="rating" step="0.1" min="0" max="5" placeholder="4.5" required>
+            </div>
+            <div class="form-group">
+                <label for="price_for_two">Price</label>
+                <input type="number" id="price_for_two" name="price_for_two" placeholder="e.g. 500" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Add Restaurant</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

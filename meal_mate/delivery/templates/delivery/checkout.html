@@ -1,0 +1,56 @@
+{% extends 'delivery/base.html' %}
+
+{% block title %}Checkout — MealMate{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="breadcrumb"><a href="/">Home</a> / <a href="{% url 'show_cart_page' username %}">Cart</a> / <span>Checkout</span></div>
+    <h1>💳 <span class="highlight">Checkout</span></h1>
+</div>
+
+{% if error %}
+<div class="card">
+    <div class="empty-state">
+        <span class="empty-icon">⚠️</span>
+        <h3>{{ error }}</h3>
+        <p>Add items to your cart before checking out.</p>
+        <a href="/" class="btn btn-primary">Browse Restaurants</a>
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <div class="card-header">
+        <h2>Order Summary</h2>
+    </div>
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th style="text-align:right;">Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td style="text-align:right;"><strong>₹{{ item.price }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="order-summary">
+        <div>
+            <span class="total-label">Total to Pay</span>
+            <div class="total-price">₹{{ total_price }}</div>
+        </div>
+        <form method="POST" action="{% url 'orders' username %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success" style="font-size:1.05rem;">
+                🎉 Place Order
+            </button>
+        </form>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

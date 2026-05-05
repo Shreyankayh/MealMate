@@ -1,0 +1,17 @@
+{% extends 'delivery/base.html' %}
+
+{% block title %}Login Failed — MealMate{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card status-card danger scale-in">
+        <span class="status-icon">❌</span>
+        <h1>Login Failed</h1>
+        <p>Invalid username or password. Please check your credentials and try again.</p>
+        <div class="btn-group" style="justify-content:center;">
+            <a href="/signin/" class="btn btn-primary">Try Again</a>
+            <a href="/signup/" class="btn btn-outline">Create Account</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

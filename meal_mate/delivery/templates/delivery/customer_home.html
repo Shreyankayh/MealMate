@@ -1,0 +1,37 @@
+{% extends 'delivery/base.html' %}
+
+{% block title %}Restaurants — MealMate{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Hey <span class="highlight">{{ username }}</span>, what are you craving? 😋</h1>
+    <p>Pick a restaurant to explore their menu</p>
+</div>
+
+<div class="grid grid-3">
+    {% for restaurant in restaurants %}
+    <div class="restaurant-card scale-in">
+        <div class="card-img-wrapper">
+            <img src="{{ restaurant.picture }}" alt="{{ restaurant.name }}" class="card-img">
+            <div class="rating-badge">⭐ {{ restaurant.rating }}/5</div>
+        </div>
+        <div class="card-body">
+            <h3>{{ restaurant.name }}</h3>
+            <span class="cuisine-tag">{{ restaurant.cuisine }}</span>
+            <p class="text-muted" style="font-size:0.85rem; margin-top:5px;">💰 Price: ₹{{ restaurant.price_for_two }}</p>
+        </div>
+        <div class="card-actions">
+            <a href="{% url 'customer_menu' restaurant.id username %}" class="btn btn-primary btn-sm" style="width:100%">
+                View Menu →
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state" style="grid-column: 1/-1;">
+        <span class="empty-icon">🍽️</span>
+        <h3>No restaurants yet</h3>
+        <p>Check back soon — new restaurants are being added!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'delivery/base.html' %}
+
+{% block title %}MealMate — Delicious Food, Delivered Fast{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>Delicious Food,<br><span class="accent">Delivered Fast</span></h1>
+        <p>Browse your favourite restaurants, build your perfect meal, and get it delivered to your doorstep in minutes.</p>
+        <div class="hero-actions">
+            <a href="/signin/" class="btn btn-primary">🍽️ Customer Login</a>
+            <a href="/admin-login/" class="btn btn-outline-light">🔐 Admin Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-3 text-center">
+    <div class="dashboard-card scale-in">
+        <div class="dash-icon">🍽️</div>
+        <h3>Browse Restaurants</h3>
+        <p>Explore a curated list of top-rated restaurants near you</p>
+    </div>
+    <div class="dashboard-card scale-in">
+        <div class="dash-icon">🛒</div>
+        <h3>Build Your Cart</h3>
+        <p>Add your favourite dishes and customise your perfect order</p>
+    </div>
+    <div class="dashboard-card scale-in">
+        <div class="dash-icon">🚀</div>
+        <h3>Fast Delivery</h3>
+        <p>Sit back and relax — your meal is on its way</p>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <p class="text-muted">New here? <a href="/signup/">Create a customer account →</a></p>
+</div>
+{% endblock %}
